@@ -1,0 +1,56 @@
+﻿@model WebCode.Models.Material
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+
+        <div class="text-center mb-4">
+            <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center mx-auto"
+                 style="width:90px; height:90px; font-size:36px; font-weight:bold;">
+                @Model.Material_Name.Substring(0, 1).ToUpper()
+            </div>
+            <h3 class="mt-3 fw-bold">Edit Material</h3>
+        </div>
+
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Material_Id" />
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Material_Name"></label>
+                    <input asp-for="Material_Name" class="form-control" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Cost"></label>
+                    <input asp-for="Cost" class="form-control" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Date_Time"></label>
+                    <input asp-for="Date_Time" type="datetime-local" class="form-control" />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Description"></label>
+                    <input asp-for="Description" class="form-control" />
+                </div>
+
+                <div class="col-md-6 form-check mb-3">
+                    <input asp-for="Material_IN" class="form-check-input" />
+                    <label asp-for="Material_IN" class="form-check-label"></label>
+                </div>
+
+                <div class="col-md-6 form-check mb-3">
+                    <input asp-for="Material_Out" class="form-check-input" />
+                    <label asp-for="Material_Out" class="form-check-label"></label>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-warning px-4 me-2">Update</button>
+                <a asp-action="Index" class="btn btn-secondary px-4">Cancel</a>
+            </div>
+        </form>
+
+    </div>
+</div>

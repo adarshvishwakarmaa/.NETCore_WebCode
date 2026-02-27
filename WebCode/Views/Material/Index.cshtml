@@ -1,0 +1,52 @@
+﻿@model IEnumerable<WebCode.Models.Material>
+
+@{
+    ViewData["Title"] = "Material List";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="text-primary">Material List</h3>
+        <a asp-action="Create" class="btn btn-success">Add Material</a>
+    </div>
+
+    <table class="table table-bordered table-hover table-striped shadow">
+         <thead class="table-dark text-center">
+            <tr>
+                <th>Name</th>
+                <th>Cost</th>
+                <th>In</th>
+                <th>Out</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th width="200">Actions</th>
+            </tr>
+         </thead>
+
+         <tbody>
+             @foreach(var item in Model)
+            {
+                <tr>
+                    <td>@item.Material_Name</td>
+                    <td>₹ @item.Cost</td>
+                    <td class="text-center">
+                        @(item.Material_IN ? "✔️" : "—")
+                    </td>
+                    <td class="text-center">
+                        @(item.Material_Out ? "✔️" : "—")
+                    </td>
+                    <td>@item.Date_Time.ToShortDateString()</td>
+                    <td>@item.Description</td>
+
+                    <td class="text-center">
+                        <a asp-action="Edit" asp-route-id="@item.Material_Id" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Material_Id" class="btn btn-info btn-sm">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.Material_Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+
+</div>
